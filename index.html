@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Contrate a SupplyNet | Formulário de adesão</title>
+  <meta name="description" content="Escolha seu plano SupplyNet, preencha os dados e envie tudo pronto pelo WhatsApp.">
+  <meta name="theme-color" content="#0c1f4f">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Tarja fixa: cliente indicado -->
+  <div class="ref-bar" role="note">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 2l2.4 2.1 3.2-.2 1 3 2.7 1.8-.9 3.1.9 3.1-2.7 1.8-1 3-3.2-.2L12 22l-2.4-2.1-3.2.2-1-3-2.7-1.8.9-3.1-.9-3.1 2.7-1.8 1-3 3.2.2L12 2z" fill="#fff"/><path d="M8.2 12.2l2.5 2.5 5-5.2" fill="none" stroke="#b50f1d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span>Cliente indicado por <strong>Rafael</strong></span>
+  </div>
+
+  <header class="hero">
+    <p class="logo" aria-label="SupplyNet">Supply<span>Net</span></p>
+    <h1>Faça seu cadastro</h1>
+    <p class="hero__sub">Escolha o plano, preencha os dados e envie tudo pronto pelo WhatsApp.</p>
+  </header>
+
+  <main class="wrap">
+    <noscript><p class="notice">Ative o JavaScript do navegador para enviar o formulário pelo WhatsApp.</p></noscript>
+
+    <form id="form" class="form" novalidate autocomplete="on">
+
+      <!-- 1. PLANO -->
+      <section class="card" aria-labelledby="t-plano">
+        <h2 id="t-plano"><span class="step">1</span> Escolha seu plano</h2>
+
+        <fieldset class="group">
+          <legend class="sr-only">Plano</legend>
+          <div class="plan-bar">
+            <label class="plan">
+              <input type="radio" name="plano" value="200" data-nome="200 Mbps" data-preco="75" required>
+              <span class="plan__body">
+                <span class="plan__speed">200<small>Mbps</small></span>
+                <span class="plan__price"><small>R$</small>75<em>/mês</em></span>
+              </span>
+            </label>
+            <label class="plan">
+              <input type="radio" name="plano" value="400" data-nome="400 Mbps" data-preco="85">
+              <span class="plan__body">
+                <span class="plan__speed">400<small>Mbps</small></span>
+                <span class="plan__price"><small>R$</small>85<em>/mês</em></span>
+              </span>
+            </label>
+            <label class="plan">
+              <input type="radio" name="plano" value="600" data-nome="600 Mbps" data-preco="115">
+              <span class="plan__body">
+                <span class="plan__speed">600<small>Mbps</small></span>
+                <span class="plan__price"><small>R$</small>115<em>/mês</em></span>
+              </span>
+            </label>
+            <label class="plan plan--new">
+              <input type="radio" name="plano" value="1giga" data-nome="1 GIGA" data-preco="145">
+              <span class="plan__body">
+                <span class="plan__flag">Novo</span>
+                <span class="plan__speed">1<small>GIGA</small></span>
+                <span class="plan__price"><small>R$</small>145<em>/mês</em></span>
+              </span>
+            </label>
+          </div>
+          <p class="error" id="err-plano" role="alert"></p>
+        </fieldset>
+
+        <p class="discount">
+          <strong>R$ 15 de desconto</strong> em todos os planos pagando até o dia do vencimento.
+        </p>
+      </section>
+
+      <!-- 2. DADOS -->
+      <section class="card" aria-labelledby="t-dados">
+        <h2 id="t-dados"><span class="step">2</span> Dados</h2>
+
+        <div class="grid">
+          <div class="field field--full">
+            <label for="nome">Nome</label>
+            <input id="nome" name="nome" type="text" autocomplete="name" maxlength="80" placeholder="Nome completo" required>
+            <p class="error" id="err-nome"></p>
+          </div>
+
+          <div class="field">
+            <label for="cpf">CPF</label>
+            <input id="cpf" name="cpf" type="text" inputmode="numeric" autocomplete="off" maxlength="14" placeholder="000.000.000-00" required>
+            <p class="error" id="err-cpf"></p>
+          </div>
+
+          <div class="field">
+            <label for="rg">RG</label>
+            <input id="rg" name="rg" type="text" autocomplete="off" maxlength="20" placeholder="Número do RG" required>
+            <p class="error" id="err-rg"></p>
+          </div>
+
+          <div class="field field--full">
+            <label for="endereco">Endereço</label>
+            <input id="endereco" name="endereco" type="text" autocomplete="street-address" maxlength="120" placeholder="Rua, número e complemento" required>
+            <p class="error" id="err-endereco"></p>
+          </div>
+
+          <div class="field">
+            <label for="bairro">Bairro</label>
+            <input id="bairro" name="bairro" type="text" autocomplete="address-level3" maxlength="60" placeholder="Seu bairro" required>
+            <p class="error" id="err-bairro"></p>
+          </div>
+
+          <div class="field">
+            <label for="telefone">Telefone</label>
+            <input id="telefone" name="telefone" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="15" placeholder="(82) 90000-0000" required>
+            <p class="error" id="err-telefone"></p>
+          </div>
+
+          <div class="field">
+            <label for="nascimento">Data de nascimento</label>
+            <input id="nascimento" name="nascimento" type="date" autocomplete="bday" min="1900-01-01" required>
+            <p class="error" id="err-nascimento"></p>
+          </div>
+
+          <div class="field">
+            <label for="email">E-mail</label>
+            <input id="email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="100" placeholder="voce@email.com" required>
+            <p class="error" id="err-email"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. VENCIMENTO -->
+      <section class="card" aria-labelledby="t-venc">
+        <h2 id="t-venc"><span class="step">3</span> Data de vencimento</h2>
+        <p class="hint">Escolha o dia em que sua fatura vence. Pagando até essa data, você garante os R$ 15 de desconto.</p>
+
+        <fieldset class="group">
+          <legend class="sr-only">Dia do vencimento</legend>
+          <div class="due-row">
+            <label class="due">
+              <input type="radio" name="venc" value="10" required>
+              <span class="due__tile"><span class="due__top">Dia</span><span class="due__num">10</span></span>
+            </label>
+            <label class="due">
+              <input type="radio" name="venc" value="15">
+              <span class="due__tile"><span class="due__top">Dia</span><span class="due__num">15</span></span>
+            </label>
+            <label class="due">
+              <input type="radio" name="venc" value="22">
+              <span class="due__tile"><span class="due__top">Dia</span><span class="due__num">22</span></span>
+            </label>
+          </div>
+          <p class="error" id="err-venc" role="alert"></p>
+        </fieldset>
+      </section>
+
+      <!-- ENVIO -->
+      <section class="card card--send">
+        <label class="check">
+          <input type="checkbox" id="consent" name="consent" required>
+          <span class="check__box" aria-hidden="true"></span>
+          <span class="check__text">Autorizo o uso dos meus dados somente para o atendimento e a contratação do plano, conforme a LGPD.</span>
+        </label>
+        <p class="error" id="err-consent" role="alert"></p>
+
+        <button type="submit" class="btn">
+          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.5 7.5c-.6.6-.9 1.600-.3 2.900.8 1.900 2.700 4 4.900 4.900 1.300.5 2.200.2 2.800-.4.300-.3.3-.8 0-1l-1.500-1c-.3-.2-.6-.1-.8.100l-.6.600c-1.200-.5-2.200-1.500-2.700-2.700l.6-.6c.2-.2.300-.5.1-.8l-1-1.500c-.2-.3-.7-.3-1 0z" fill="currentColor"/></svg>
+          Enviar pelo WhatsApp
+        </button>
+
+        <p class="status" id="status" role="status" aria-live="polite" hidden>
+          Abrimos o WhatsApp com a mensagem pronta. Basta tocar em enviar.
+          Se não abriu, <a id="wa-link" href="#" target="_blank" rel="noopener">toque aqui</a>.
+        </p>
+
+        <details class="preview">
+          <summary>Ver a mensagem que será enviada</summary>
+          <pre id="preview" aria-live="off"></pre>
+        </details>
+
+        <p class="privacy">Seus dados vão direto para o atendimento pelo WhatsApp e não ficam guardados neste site.</p>
+      </section>
+    </form>
+  </main>
+
+  <footer class="foot">
+    <p>&copy; <span id="year"></span> SupplyNet &middot; Cobertura em Palmeira dos Índios, Igaci, Estrela de Alagoas e Zona Rural</p>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
