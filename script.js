@@ -203,7 +203,7 @@
     function v(x) { return x || (preview ? dash : ''); }
     var plano = d.planoNome ? d.planoNome + ' - ' + brl(d.planoPreco) + '/mês' : v('');
     return [
-      '*Novo cadastro - ' + CONFIG.empresa + '*',
+      '*Novo pré-cadastro - ' + CONFIG.empresa + '*',
       'Cliente indicado por *' + CONFIG.indicadoPor + '*',
       '',
       '*Dados*',
@@ -220,7 +220,8 @@
       'Data Venc: ' + (d.venc ? 'dia ' + d.venc : v('')),
       'Plano: ' + plano,
       '',
-      'Desconto de ' + brl(CONFIG.desconto) + ' pagando até o vencimento.'
+      'Desconto de ' + brl(CONFIG.desconto) + ' pagando até o vencimento.',
+      'Solicito a consulta de disponibilidade no endereço informado.'
     ].join('\n');
   }
 
