@@ -98,16 +98,53 @@
             <p class="error" id="err-rg"></p>
           </div>
 
+          <!-- Endereço: digite o CEP e o restante é preenchido sozinho -->
+          <div class="field">
+            <label for="cep">CEP</label>
+            <input id="cep" name="cep" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="9" placeholder="00000-000" required>
+            <p class="cep-status" id="cep-status" role="status" aria-live="polite"></p>
+            <p class="error" id="err-cep"></p>
+          </div>
+
+          <div class="field">
+            <label for="cidade">Cidade</label>
+            <input id="cidade" name="cidade" type="text" autocomplete="address-level2" maxlength="60" placeholder="Sua cidade" required>
+            <p class="error" id="err-cidade"></p>
+          </div>
+
           <div class="field field--full">
             <label for="endereco">Endereço</label>
-            <input id="endereco" name="endereco" type="text" autocomplete="street-address" maxlength="120" placeholder="Rua, número e complemento" required>
+            <input id="endereco" name="endereco" type="text" autocomplete="address-line1" maxlength="100" placeholder="Rua, avenida, travessa..." required>
             <p class="error" id="err-endereco"></p>
+          </div>
+
+          <div class="field">
+            <label for="numero">Número</label>
+            <div class="num-row">
+              <input id="numero" name="numero" type="text" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="Ex.: 120" required>
+              <label class="chip">
+                <input type="checkbox" id="sn">
+                <span>S/N</span>
+              </label>
+            </div>
+            <p class="error" id="err-numero"></p>
+          </div>
+
+          <div class="field">
+            <label for="complemento">Complemento <span class="opt">(opcional)</span></label>
+            <input id="complemento" name="complemento" type="text" autocomplete="off" maxlength="60" placeholder="Casa, apto, bloco...">
           </div>
 
           <div class="field">
             <label for="bairro">Bairro</label>
             <input id="bairro" name="bairro" type="text" autocomplete="address-level3" maxlength="60" placeholder="Seu bairro" required>
             <p class="error" id="err-bairro"></p>
+          </div>
+
+          <div class="field">
+            <label for="uf">Estado (UF)</label>
+            <input id="uf" name="uf" type="text" autocomplete="address-level1" maxlength="2" placeholder="AL" required>
+            <p class="error" id="err-uf"></p>
           </div>
 
           <div class="field">
@@ -122,7 +159,7 @@
             <p class="error" id="err-nascimento"></p>
           </div>
 
-          <div class="field">
+          <div class="field field--full">
             <label for="email">E-mail</label>
             <input id="email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="100" placeholder="voce@email.com" required>
             <p class="error" id="err-email"></p>
@@ -179,7 +216,7 @@
           <pre id="preview" aria-live="off"></pre>
         </details>
 
-        <p class="privacy">Seus dados vão direto para o atendimento pelo WhatsApp e não ficam guardados neste site.</p>
+        <p class="privacy">Seus dados vão direto para o atendimento pelo WhatsApp e não ficam guardados neste site. Só o CEP é consultado no serviço público ViaCEP, para preencher o endereço.</p>
       </section>
     </form>
   </main>

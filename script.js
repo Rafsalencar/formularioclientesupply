@@ -19,7 +19,8 @@
   var waLink = document.getElementById('wa-link');
   var previewEl = document.getElementById('preview');
 
-  var TEXT_FIELDS = ['nome', 'cpf', 'rg', 'endereco', 'bairro', 'telefone', 'nascimento', 'email'];
+  var TEXT_FIELDS = ['nome', 'cpf', 'rg', 'cep', 'cidade', 'endereco', 'numero', 'bairro', 'uf', 'telefone', 'nascimento', 'email'];
+  var UFS = 'AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO RR SC SP SE TO'.split(' ');
 
   /* ---------- Utilidades ---------- */
   function onlyDigits(v) { return String(v).replace(/\D/g, ''); }
@@ -47,6 +48,12 @@
       if (v.length > 2) return v.replace(/(\d{2})(\d{0,5})/, '($1) $2');
       return v;
     },
+    cep: function (v) {
+      v = onlyDigits(v).slice(0, 8);
+      return v.length > 5 ? v.slice(0, 5) + '-' + v.slice(5) : v;
+    },
+    uf: function (v) { return v.toUpperCase().replace(/[^A-Z]/g, '').slice(0, 2); },
+    numero: function (v) { return v.toUpperCase().replace(/[^0-9A-Z\/\-.]/g, '').slice(0, 8); },
     rg: function (v) {
       return v.toUpperCase().replace(/[^0-9A-Z.\-\/ ]/g, '').slice(0, 20);
     }
@@ -75,7 +82,14 @@
     rg: function (v) {
       return onlyDigits(v).length >= 5 ? '' : 'Informe o número do RG.';
     },
-    endereco: function (v) { return clean(v).length >= 8 ? '' : 'Informe rua, número e complemento.'; },
+    cep: function (v) { return onlyDigits(v).length === 8 ? '' : 'Informe o CEP com 8 números.'; },
+    cidade: function (v) { return clean(v).length >= 2 ? '' : 'Informe a cidade.'; },
+    endereco: function (v) { return clean(v).length >= 3 ? '' : 'Informe a rua ou avenida.'; },
+    numero: function (v) {
+      if (document.getElementById('sn').checked) return '';
+      return /^[0-9A-Za-z\/\-.]{1,8}$/.test(clean(v)) ? '' : 'Informe o número ou marque S/N.';
+    },
+    uf: function (v) { return UFS.indexOf(clean(v).toUpperCase()) > -1 ? '' : 'Informe a sigla do estado.'; },
     bairro: function (v) { return clean(v).length >= 3 ? '' : 'Informe o bairro.'; },
     telefone: function (v) {
       var d = onlyDigits(v);
@@ -160,7 +174,12 @@
       nome: clean(form.nome.value),
       cpf: clean(form.cpf.value),
       rg: clean(form.rg.value),
+      cep: clean(form.cep.value),
+      cidade: clean(form.cidade.value),
+      uf: clean(form.uf.value).toUpperCase(),
       endereco: clean(form.endereco.value),
+      numero: clean(form.numero.value),
+      complemento: clean(form.complemento.value),
       bairro: clean(form.bairro.value),
       telefone: clean(form.telefone.value),
       nascimento: formatDate(form.nascimento.value),
@@ -169,6 +188,14 @@
       planoNome: plano ? plano.getAttribute('data-nome') : '',
       planoPreco: plano ? Number(plano.getAttribute('data-preco')) : 0
     };
+  }
+
+  function formatAddress(d) {
+    if (!d.endereco) return '';
+    var out = d.endereco;
+    if (d.numero) out += ', ' + (d.numero === 'S/N' ? 'S/N' : 'nº ' + d.numero);
+    if (d.complemento) out += ' - ' + d.complemento;
+    return out;
   }
 
   function buildMessage(d, preview) {
@@ -183,8 +210,10 @@
       'Nome: ' + v(d.nome),
       'CPF: ' + v(d.cpf),
       'RG: ' + v(d.rg),
-      'Endereço: ' + v(d.endereco),
+      'CEP: ' + v(d.cep),
+      'Endereço: ' + v(formatAddress(d)),
       'Bairro: ' + v(d.bairro),
+      'Cidade/UF: ' + v(d.cidade ? d.cidade + (d.uf ? ' - ' + d.uf : '') : ''),
       'Telefone: ' + v(d.telefone),
       'Data Nasc: ' + v(d.nascimento),
       'E-mail: ' + v(d.email),
@@ -200,7 +229,7 @@
   }
 
   /* ---------- Eventos ---------- */
-  ['cpf', 'telefone', 'rg'].forEach(function (id) {
+  ['cpf', 'telefone', 'rg', 'cep', 'uf', 'numero'].forEach(function (id) {
     var el = document.getElementById(id);
     el.addEventListener('input', function () {
       el.value = masks[id](el.value);
@@ -222,7 +251,85 @@
     if (n === 'consent') setError('consent', '');
   });
 
-  form.addEventListener('input', updatePreview);
+  /* ---------- CEP: busca automática (ViaCEP) ---------- */
+  var cepEl = document.getElementById('cep');
+  var cepStatus = document.getElementById('cep-status');
+  var snEl = document.getElementById('sn');
+  var numeroEl = document.getElementById('numero');
+  var lastCep = '';
+  var reqId = 0;
+
+  function setCepStatus(state, msg) {
+    cepStatus.textContent = msg || '';
+    if (state) cepStatus.setAttribute('data-state', state);
+    else cepStatus.removeAttribute('data-state');
+  }
+
+  function fillAuto(id, value) {
+    var el = document.getElementById(id);
+    value = clean(value);
+    if (!value) return;
+    el.value = value;
+    el.classList.add('auto');
+    setError(id, '');
+  }
+
+  function lookupCEP() {
+    var cep = onlyDigits(cepEl.value);
+    if (cep.length !== 8) { lastCep = ''; setCepStatus('', ''); return; }
+    if (cep === lastCep) return;
+    lastCep = cep;
+    setError('cep', '');
+
+    var myReq = ++reqId;
+    var ctl = ('AbortController' in window) ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 8000);
+    setCepStatus('', 'Buscando endereço...');
+
+    fetch('https://viacep.com.br/ws/' + cep + '/json/', ctl ? { signal: ctl.signal } : undefined)
+      .then(function (r) { if (!r.ok) throw new Error('http'); return r.json(); })
+      .then(function (data) {
+        clearTimeout(timer);
+        if (myReq !== reqId) return;
+        if (data.erro) {
+          setCepStatus('err', 'CEP não encontrado. Confira os números ou preencha o endereço abaixo.');
+          return;
+        }
+        fillAuto('endereco', data.logradouro);
+        fillAuto('bairro', data.bairro);
+        fillAuto('cidade', data.localidade);
+        fillAuto('uf', data.uf);
+        setCepStatus('ok', 'Endereço encontrado. Agora informe o número e o complemento.');
+        updatePreview();
+        if (document.activeElement === cepEl && !numeroEl.disabled) numeroEl.focus();
+      })
+      .catch(function () {
+        clearTimeout(timer);
+        if (myReq !== reqId) return;
+        lastCep = '';
+        setCepStatus('err', 'Não foi possível buscar agora. Preencha o endereço manualmente.');
+      });
+  }
+
+  cepEl.addEventListener('input', lookupCEP);
+
+  snEl.addEventListener('change', function () {
+    if (snEl.checked) {
+      numeroEl.value = 'S/N';
+      numeroEl.disabled = true;
+      setError('numero', '');
+    } else {
+      numeroEl.disabled = false;
+      numeroEl.value = '';
+      numeroEl.focus();
+    }
+    updatePreview();
+  });
+
+  form.addEventListener('input', function (e) {
+    if (e.target.classList) e.target.classList.remove('auto');
+    updatePreview();
+  });
   form.addEventListener('change', updatePreview);
 
   form.addEventListener('submit', function (e) {
