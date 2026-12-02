@@ -1,0 +1,240 @@
+/* ==========================================================
+   SupplyNet - Formulário de adesão
+   Mobile-first. Paleta da marca: azul-marinho, vermelho, branco.
+   ========================================================== */
+:root{
+  --navy-900:#0a1a44;
+  --navy-800:#0d2253;
+  --navy-700:#14306f;
+  --ink:#14316f;
+  --blue:#2f7bff;
+  --blue-d:#1546b8;
+  --red:#e5131f;
+  --red-d:#b50f1d;
+  --paper:#ffffff;
+  --mist:#eef3fc;
+  --line:#c9d5ee;
+  --muted:#5a6d9a;
+  --ok:#17803d;
+  --radius:18px;
+  --bar-h:44px;
+  --font:'Poppins',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--bar-h) + 12px)}
+body{
+  margin:0;
+  padding-top:var(--bar-h);
+  font-family:var(--font);
+  font-size:16px;
+  line-height:1.5;
+  color:var(--ink);
+  background-color:var(--navy-800);
+  background-image:
+    linear-gradient(rgba(74,111,192,.14) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(74,111,192,.14) 1px,transparent 1px),
+    linear-gradient(180deg,#14306f 0%,#0d2253 45%,#0a1a44 100%);
+  background-size:54px 54px,54px 54px,100% 100%;
+  min-height:100vh;
+}
+img,svg{max-width:100%}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* ---------- Tarja fixa ---------- */
+.ref-bar{
+  position:fixed;top:0;left:0;right:0;z-index:50;
+  height:var(--bar-h);
+  padding-top:env(safe-area-inset-top,0);
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  background:linear-gradient(180deg,#f02d3a,#b50f1d);
+  color:#fff;font-size:.95rem;font-weight:500;
+  border-bottom:2px solid #fff;
+  box-shadow:0 4px 14px rgba(0,0,0,.25);
+}
+.ref-bar strong{font-weight:700;font-style:italic}
+
+/* ---------- Cabeçalho ---------- */
+.hero{text-align:center;padding:28px 20px 12px;color:#fff}
+.logo{
+  margin:0;font-weight:700;font-style:italic;letter-spacing:-2px;
+  font-size:clamp(2.6rem,11vw,4rem);line-height:1.1;
+  text-shadow:0 4px 10px rgba(0,0,0,.4);
+}
+.logo span{color:var(--red)}
+.hero h1{margin:6px 0 4px;font-size:clamp(1.4rem,5.5vw,2rem);font-style:italic;font-weight:700}
+.hero__sub{margin:0 auto;max-width:34ch;color:#c3d6fb;font-size:1rem}
+
+/* ---------- Layout ---------- */
+.wrap{width:100%;max-width:760px;margin:0 auto;padding:12px 16px 32px}
+.form{display:grid;gap:16px}
+.card{
+  background:var(--paper);
+  border:3px solid #8fb9ff;
+  border-radius:24px;
+  padding:20px 16px;
+  box-shadow:0 10px 30px rgba(3,10,35,.35);
+}
+.card h2{
+  display:flex;align-items:center;gap:10px;
+  margin:0 0 14px;font-size:1.15rem;font-style:italic;font-weight:700;color:var(--navy-700);
+}
+.step{
+  display:inline-grid;place-items:center;flex:none;
+  width:30px;height:30px;border-radius:50%;
+  background:linear-gradient(180deg,#f02d3a,#b50f1d);color:#fff;font-size:.95rem;font-style:normal;
+}
+.hint{margin:-4px 0 14px;color:var(--muted);font-size:.92rem}
+.group{border:0;margin:0;padding:0;min-width:0}
+.notice{background:#fff3cd;color:#664d03;padding:12px 14px;border-radius:12px}
+
+/* ---------- Barra de planos (colunas) ---------- */
+.plan-bar{
+  display:grid;grid-template-columns:repeat(2,1fr);
+  border:2px solid var(--line);border-radius:20px;overflow:hidden;background:var(--mist);
+}
+.plan{position:relative;display:block;cursor:pointer;min-width:0}
+.plan:nth-child(even){border-left:1px solid var(--line)}
+.plan:nth-child(n+3){border-top:1px solid var(--line)}
+.plan input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;z-index:2}
+.plan__body{
+  position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  min-height:112px;padding:16px 8px;text-align:center;
+  background:transparent;color:var(--navy-700);
+  transition:background .2s,color .2s,transform .2s;
+}
+.plan:hover .plan__body{background:#e3ebfb}
+.plan__speed{font-size:2rem;font-weight:700;font-style:italic;line-height:1.1}
+.plan__speed small{font-size:.9rem;margin-left:3px;font-weight:600}
+.plan__price{font-size:1.25rem;font-weight:700;color:var(--red)}
+.plan__price small{font-size:.8rem;margin-right:2px;color:var(--ink)}
+.plan__price em{font-size:.75rem;font-style:normal;font-weight:500;color:var(--muted);margin-left:2px}
+.plan__flag{
+  position:absolute;top:8px;left:8px;
+  background:var(--red);color:#fff;font-size:.65rem;font-weight:700;font-style:italic;
+  padding:1px 8px;border-radius:99px;
+}
+.plan input:checked + .plan__body{
+  background:linear-gradient(180deg,#2f7bff,#1546b8);color:#fff;
+  box-shadow:inset 0 0 0 3px rgba(255,255,255,.35);
+}
+.plan input:checked + .plan__body .plan__price,
+.plan input:checked + .plan__body .plan__price small,
+.plan input:checked + .plan__body .plan__price em{color:#fff}
+.plan input:checked + .plan__body::after{
+  content:"\2713";position:absolute;top:8px;right:8px;
+  width:24px;height:24px;border-radius:50%;
+  display:grid;place-items:center;
+  background:#fff;color:var(--blue-d);font-size:.85rem;font-weight:700;font-style:normal;
+}
+.plan input:focus-visible + .plan__body{outline:4px solid var(--red);outline-offset:-4px}
+
+.discount{
+  margin:14px 0 0;padding:12px 14px;
+  background:linear-gradient(180deg,#f02d3a,#b50f1d);color:#fff;
+  border-radius:14px;font-size:.95rem;text-align:center;
+}
+.discount strong{color:#ffe9c2}
+
+/* ---------- Campos ---------- */
+.grid{display:grid;grid-template-columns:1fr;gap:14px}
+.field{min-width:0}
+.field label{display:block;margin-bottom:4px;font-size:.9rem;font-weight:600;color:var(--navy-700)}
+.field input{
+  width:100%;height:50px;padding:0 14px;
+  font:inherit;font-weight:500;color:var(--ink);
+  background:var(--mist);
+  border:2px solid var(--line);border-radius:14px;
+  transition:border-color .2s,box-shadow .2s,background .2s;
+  appearance:none;-webkit-appearance:none;
+}
+.field input::placeholder{color:#8a9bc4;font-weight:400}
+.field input:focus{outline:none;background:#fff;border-color:var(--blue);box-shadow:0 0 0 4px rgba(47,123,255,.2)}
+.field input[aria-invalid="true"]{border-color:var(--red);background:#fff6f6}
+.field input[type="date"]{min-height:50px}
+
+.error{margin:4px 2px 0;min-height:0;font-size:.82rem;font-weight:500;color:var(--red-d)}
+.error:empty{display:none}
+
+/* ---------- Vencimento (calendário) ---------- */
+.due-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.due{position:relative;display:block;cursor:pointer}
+.due input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;z-index:2}
+.due__tile{
+  display:flex;flex-direction:column;align-items:stretch;overflow:hidden;
+  border:2px solid var(--line);border-radius:16px;background:var(--mist);
+  text-align:center;transition:transform .2s,border-color .2s,background .2s,box-shadow .2s;
+}
+.due__top{
+  background:linear-gradient(180deg,#f02d3a,#b50f1d);color:#fff;
+  font-size:.75rem;font-weight:700;font-style:italic;padding:3px 0;letter-spacing:.04em;
+}
+.due__num{padding:10px 0 12px;font-size:2.1rem;font-weight:700;font-style:italic;line-height:1;color:var(--navy-700)}
+.due:hover .due__tile{border-color:var(--blue)}
+.due input:checked + .due__tile{
+  border-color:var(--blue-d);background:linear-gradient(180deg,#2f7bff,#1546b8);
+  transform:translateY(-3px);box-shadow:0 8px 16px rgba(21,70,184,.35);
+}
+.due input:checked + .due__tile .due__num{color:#fff}
+.due input:checked + .due__tile::after{
+  content:"\2713";position:absolute;top:30px;right:8px;
+  width:20px;height:20px;border-radius:50%;display:grid;place-items:center;
+  background:#fff;color:var(--blue-d);font-size:.75rem;font-weight:700;
+}
+.due input:focus-visible + .due__tile{outline:4px solid var(--red);outline-offset:2px}
+
+/* ---------- Consentimento e envio ---------- */
+.check{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;cursor:pointer;position:relative}
+.check input{position:absolute;opacity:0;width:26px;height:26px;margin:0;cursor:pointer}
+.check__box{
+  width:26px;height:26px;border-radius:8px;border:2px solid var(--line);background:var(--mist);
+  display:grid;place-items:center;transition:background .2s,border-color .2s;
+}
+.check input:checked + .check__box{background:var(--blue-d);border-color:var(--blue-d)}
+.check input:checked + .check__box::after{content:"\2713";color:#fff;font-size:.95rem;font-weight:700}
+.check input:focus-visible + .check__box{outline:4px solid var(--red);outline-offset:2px}
+.check__text{font-size:.88rem;color:var(--muted)}
+
+.btn{
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  width:100%;min-height:58px;margin-top:16px;padding:0 20px;
+  font:inherit;font-size:1.1rem;font-weight:700;font-style:italic;color:#fff;
+  background:linear-gradient(180deg,#f02d3a,#b50f1d);
+  border:3px solid #fff;border-radius:99px;cursor:pointer;
+  box-shadow:0 6px 18px rgba(181,15,29,.4);
+  transition:transform .15s,box-shadow .15s,filter .15s;
+}
+.btn:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.btn:active{transform:translateY(1px)}
+.btn:focus-visible{outline:4px solid var(--blue);outline-offset:3px}
+
+.status{margin:14px 0 0;padding:12px 14px;background:#e8f6ee;color:var(--ok);border-radius:12px;font-size:.92rem}
+.status[hidden]{display:none}
+.status a{color:inherit;font-weight:700}
+
+.preview{margin-top:14px;border:2px dashed var(--line);border-radius:14px;padding:10px 14px;background:var(--mist)}
+.preview summary{cursor:pointer;font-weight:600;font-size:.9rem;color:var(--navy-700)}
+.preview pre{
+  margin:10px 0 0;white-space:pre-wrap;word-break:break-word;
+  font-family:var(--font);font-size:.85rem;color:var(--ink);
+}
+.privacy{margin:14px 0 0;font-size:.8rem;color:var(--muted);text-align:center}
+
+.foot{padding:8px 20px calc(24px + env(safe-area-inset-bottom,0));text-align:center;color:#c3d6fb;font-size:.8rem}
+.foot p{margin:0 auto;max-width:44ch}
+
+/* ---------- Telas maiores ---------- */
+@media (min-width:640px){
+  .card{padding:28px}
+  .grid{grid-template-columns:1fr 1fr;gap:16px 18px}
+  .field--full{grid-column:1 / -1}
+  .plan-bar{grid-template-columns:repeat(4,1fr)}
+  .plan:nth-child(n){border-top:0;border-left:1px solid var(--line)}
+  .plan:first-child{border-left:0}
+  .plan__body{min-height:130px}
+  .due-row{max-width:420px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none !important;animation:none !important}
+}
